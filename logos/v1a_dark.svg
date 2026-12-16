@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+<linearGradient id="a1lime" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8FF8E"/><stop offset="0.48" stop-color="#D4FF3F"/><stop offset="1" stop-color="#B9EE1E"/></linearGradient><mask id="a1cut"><rect width="512" height="512" fill="#000"/><g transform="rotate(-14 256 256)"><path d="M 136.00 144.00 L 310.00 144.00 Q 320.00 144.00 327.01 151.13 L 420.19 246.01 Q 430.00 256.00 420.19 265.99 L 327.01 360.87 Q 320.00 368.00 310.00 368.00 L 136.00 368.00 Q 96.00 368.00 96.00 328.00 L 96.00 184.00 Q 96.00 144.00 136.00 144.00 Z" fill="#fff"/><circle cx="150" cy="194" r="20" fill="#000"/></g></mask>
+</defs>
+<g mask="url(#a1cut)"><g transform="rotate(-14 256 256)"><path d="M 136.00 144.00 L 310.00 144.00 Q 320.00 144.00 327.01 151.13 L 420.19 246.01 Q 430.00 256.00 420.19 265.99 L 327.01 360.87 Q 320.00 368.00 310.00 368.00 L 136.00 368.00 Q 96.00 368.00 96.00 328.00 L 96.00 184.00 Q 96.00 144.00 136.00 144.00 Z" fill="url(#a1lime)"/></g></g>
+<g transform="rotate(-14 256 256)"><path d="M 240.00 204.00 Q 247.68 260.32 304.00 268.00 Q 247.68 275.68 240.00 332.00 Q 232.32 275.68 176.00 268.00 Q 232.32 260.32 240.00 204.00 Z" fill="#0B0E17" /></g>
+</svg>
