@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jinsil012345-cmd.github.io/kkultool/sitemap.xml
