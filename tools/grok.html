@@ -204,6 +204,68 @@ main{padding-top:18px;}
   .kb-cta{width:100%;height:42px;font-size:13px;}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+
+/* ============================================================
+   MOBILE OVERFLOW GUARD (2026-12-21) — 인스타 인앱 WebView · 시스템 글자 확대 대응
+   ============================================================ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;max-width:100%;}
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%;}
+body{min-width:0;}
+img,video,canvas{max-width:100%;}
+main,section,header,footer,.container{max-width:100%;}
+.grid>*,.cat-grid>*,.lt-grid>*,.rg-grid>*,.guides-grid>*,.kat-grid>*,.pick-grid>*,.hero-brand-grid>*,
+.card,.card>*,.rg-card,.rg-card>*,.gcard,.gcard>*,.ltile,.ltile>*,
+.panel,.panel>*,.codebox,.codebox>*,.cl,.code,.code.is-text,
+.fine,.fine>*,.stat-row>*,.hero-stats>*,.stat,.kb>*,.crumbs>*,
+.news-form>*,.sheet>*,.hero-inner>*,.head-controls>*,.lt-head>*{min-width:0;}
+
+/* 긴 영문 브랜드 나열(·구분)·URL 이 카드 밖으로 밀고 나가지 않게 */
+.rg-body span,.rel-sum,.gl-body span,.gcard-desc,.tc-fact,.tc-sum,.tc-aff,
+.sum,.hero-sub,.lead,.step p,.qa p,.use-body p,.kb-title,.footer p,.disc,
+.tbl-note,.fact dd,.notice,.sheet p,.guides-sub,.hub-head p,.h-label,
+.eyebrow,.p-title,.sec-h,.sub-h,.gcard-title,.pick-sub,.lt-head h3,.crumbs,
+.card h3,.name-row,.news p,.news-status,
+.qa h3,.use-body b,.tc-title b,.rg-body b,.rel-body b,.gl-body b,.step b,.fact dt,.sheet b,
+.pick-cta,.kat-sub{word-break:keep-all;overflow-wrap:anywhere;}
+
+/* 로고 타일 */
+.ltile{overflow:hidden;}
+.lt-name{word-break:keep-all;overflow-wrap:anywhere;overflow:hidden;text-overflow:ellipsis;}
+.lt-head{flex-wrap:wrap;row-gap:3px;}
+.lt-head .sec-h,.lt-head h3{min-width:0;max-width:100%;white-space:normal;flex:0 1 auto;}
+.lt-head .lt-hint{margin-left:auto;}
+
+/* 카드 상단 카테고리 줄·헤드 컨트롤 — nowrap 내용이 카드 밖으로 밀고 나가지 않게 */
+.cat{overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.head-controls{flex-wrap:wrap;row-gap:8px;}
+
+/* 카드 내부 혜택 문구(링크 복사 줄) — 버튼 쪽으로 넘치지 않고 말줄임 */
+.codebox{max-width:100%;}
+.cl{flex:1 1 auto;overflow:hidden;}
+.code.is-text{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fine>*{max-width:100%;}
+
+/* 통계 칩·헤더 — 글자가 커지면 줄바꿈 허용 */
+.statchip{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.35;text-align:left;}
+.hero-stats{flex-wrap:wrap;row-gap:8px;}
+.nav{flex-wrap:wrap;row-gap:4px;}
+.nav-back{max-width:100%;}
+
+/* 툴 상세 상단 패널(로고 + 이름 + 인기 배지) — 글자 확대 시 배지가 다음 줄로 내려가게 */
+.panel-head{flex-wrap:wrap;row-gap:6px;}
+.panel-head>div{min-width:0;flex:1 1 auto;max-width:100%;}
+.p-name,.p-cat{word-break:keep-all;overflow-wrap:anywhere;max-width:100%;}
+
+/* 허브 카드 카피·히어로 배너 CTA — 글자가 커지면 한 줄 고집 대신 줄바꿈 */
+.kat-sub{white-space:normal;flex-wrap:wrap;row-gap:2px;line-height:1.3;}
+.pick-cta{white-space:normal;flex-wrap:wrap;row-gap:2px;line-height:1.3;}
+
+/* 아이콘 원 안 이모지가 커져도 넘치지 않게 */
+.rg-ico,.gl-ico,.gcard-ico,.use-ico,.step .n,.kb-ico{overflow:hidden;}
+
+/* 비교 표는 가로 스크롤 컨테이너 안에서만 */
+.table-wrap{max-width:100%;}
+
 </style>
 <script type="application/ld+json">
 {

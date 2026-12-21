@@ -263,6 +263,68 @@ main{padding-top:18px;}
   .kb-cta{width:100%;height:42px;font-size:13px;}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{transition:none !important;}}
+
+
+/* ============================================================
+   MOBILE OVERFLOW GUARD (2026-12-21) — 인스타 인앱 WebView · 시스템 글자 확대 대응
+   ============================================================ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;max-width:100%;}
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%;}
+body{min-width:0;}
+img,video,canvas{max-width:100%;}
+main,section,header,footer,.container{max-width:100%;}
+.grid>*,.cat-grid>*,.lt-grid>*,.rg-grid>*,.guides-grid>*,.kat-grid>*,.pick-grid>*,.hero-brand-grid>*,
+.card,.card>*,.rg-card,.rg-card>*,.gcard,.gcard>*,.ltile,.ltile>*,
+.panel,.panel>*,.codebox,.codebox>*,.cl,.code,.code.is-text,
+.fine,.fine>*,.stat-row>*,.hero-stats>*,.stat,.kb>*,.crumbs>*,
+.news-form>*,.sheet>*,.hero-inner>*,.head-controls>*,.lt-head>*{min-width:0;}
+
+/* 긴 영문 브랜드 나열(·구분)·URL 이 카드 밖으로 밀고 나가지 않게 */
+.rg-body span,.rel-sum,.gl-body span,.gcard-desc,.tc-fact,.tc-sum,.tc-aff,
+.sum,.hero-sub,.lead,.step p,.qa p,.use-body p,.kb-title,.footer p,.disc,
+.tbl-note,.fact dd,.notice,.sheet p,.guides-sub,.hub-head p,.h-label,
+.eyebrow,.p-title,.sec-h,.sub-h,.gcard-title,.pick-sub,.lt-head h3,.crumbs,
+.card h3,.name-row,.news p,.news-status,
+.qa h3,.use-body b,.tc-title b,.rg-body b,.rel-body b,.gl-body b,.step b,.fact dt,.sheet b,
+.pick-cta,.kat-sub{word-break:keep-all;overflow-wrap:anywhere;}
+
+/* 로고 타일 */
+.ltile{overflow:hidden;}
+.lt-name{word-break:keep-all;overflow-wrap:anywhere;overflow:hidden;text-overflow:ellipsis;}
+.lt-head{flex-wrap:wrap;row-gap:3px;}
+.lt-head .sec-h,.lt-head h3{min-width:0;max-width:100%;white-space:normal;flex:0 1 auto;}
+.lt-head .lt-hint{margin-left:auto;}
+
+/* 카드 상단 카테고리 줄·헤드 컨트롤 — nowrap 내용이 카드 밖으로 밀고 나가지 않게 */
+.cat{overflow:hidden;text-overflow:ellipsis;max-width:100%;}
+.head-controls{flex-wrap:wrap;row-gap:8px;}
+
+/* 카드 내부 혜택 문구(링크 복사 줄) — 버튼 쪽으로 넘치지 않고 말줄임 */
+.codebox{max-width:100%;}
+.cl{flex:1 1 auto;overflow:hidden;}
+.code.is-text{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fine>*{max-width:100%;}
+
+/* 통계 칩·헤더 — 글자가 커지면 줄바꿈 허용 */
+.statchip{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.35;text-align:left;}
+.hero-stats{flex-wrap:wrap;row-gap:8px;}
+.nav{flex-wrap:wrap;row-gap:4px;}
+.nav-back{max-width:100%;}
+
+/* 툴 상세 상단 패널(로고 + 이름 + 인기 배지) — 글자 확대 시 배지가 다음 줄로 내려가게 */
+.panel-head{flex-wrap:wrap;row-gap:6px;}
+.panel-head>div{min-width:0;flex:1 1 auto;max-width:100%;}
+.p-name,.p-cat{word-break:keep-all;overflow-wrap:anywhere;max-width:100%;}
+
+/* 허브 카드 카피·히어로 배너 CTA — 글자가 커지면 한 줄 고집 대신 줄바꿈 */
+.kat-sub{white-space:normal;flex-wrap:wrap;row-gap:2px;line-height:1.3;}
+.pick-cta{white-space:normal;flex-wrap:wrap;row-gap:2px;line-height:1.3;}
+
+/* 아이콘 원 안 이모지가 커져도 넘치지 않게 */
+.rg-ico,.gl-ico,.gcard-ico,.use-ico,.step .n,.kb-ico{overflow:hidden;}
+
+/* 비교 표는 가로 스크롤 컨테이너 안에서만 */
+.table-wrap{max-width:100%;}
 </style>
 <script type="application/ld+json">
 {
@@ -577,6 +639,103 @@ main{padding-top:18px;}
       });
     }
   });
+})();
+</script>
+<script>
+/* 로고 타일 이름(.lt-name)이 타일 폭을 넘으면 글자 크기를 실측 비율로 줄임 (2026-12-21) */
+(function(){
+  'use strict';
+  var scheduled = null;
+  function run(){
+    scheduled = null;
+    var names = document.querySelectorAll('.lt-name');
+    if (!names.length) return;
+    for (var i = 0; i < names.length; i++) names[i].style.fontSize = '';
+    var probe = document.getElementById('kkLtProbe');
+    if (!probe) {
+      probe = document.createElement('span');
+      probe.id = 'kkLtProbe';
+      probe.setAttribute('aria-hidden', 'true');
+      probe.style.cssText = 'position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;pointer-events:none;';
+      document.body.appendChild(probe);
+    }
+    function ratios(els) {
+      // 각 이름에서 타일 폭을 넘는(ratio>1) 가장 긴 단어의 ratio 를 반환
+      var first = els[0];
+      var cs = getComputedStyle(first);
+      var baseFont = parseFloat(cs.fontSize) || 10.5;
+      probe.style.fontFamily = cs.fontFamily;
+      probe.style.fontWeight = cs.fontWeight;
+      probe.style.letterSpacing = cs.letterSpacing;
+      probe.style.fontSize = baseFont + 'px';
+      probe.style.lineHeight = '1';
+      var out = [];
+      for (var j = 0; j < els.length; j++) {
+        var el = els[j];
+        var avail = el.clientWidth;
+        if (!avail) continue;
+        var words = (el.textContent || '').trim().split(/\s+/);
+        var worst = 0;
+        for (var k = 0; k < words.length; k++) {
+          if (!words[k]) continue;
+          probe.textContent = words[k];
+          var w = probe.getBoundingClientRect().width;
+          if (w > 0 && w / avail > worst) worst = w / avail;
+        }
+        out.push({el: el, ratio: worst});
+      }
+      return {baseFont: baseFont, list: out};
+    }
+    var measured = ratios(names);
+    var worstAll = 0;
+    for (var r = 0; r < measured.list.length; r++) {
+      if (measured.list[r].ratio > worstAll) worstAll = measured.list[r].ratio;
+    }
+    if (worstAll <= 1.0) return;
+    if (worstAll > 1.12) {
+      // 여러 타일이 함께 넘칠 만큼 글자가 커진 환경 → 그리드 이름을 같은 크기로 맞춰 줄임
+      for (var iter = 0; iter < 6; iter++) {
+        var m = ratios(names);
+        var worst = 0;
+        for (var i2 = 0; i2 < m.list.length; i2++) {
+          if (m.list[i2].ratio > worst) worst = m.list[i2].ratio;
+        }
+        if (worst <= 1.0) break;
+        var next = Math.max(6, m.baseFont / worst * 0.98);
+        if (next >= m.baseFont) break;
+        for (var n = 0; n < names.length; n++) names[n].style.fontSize = next.toFixed(2) + 'px';
+      }
+    } else {
+      // 한두 타일만 살짝 넘는 경우(예: 360px 의 Ubersuggest) → 그 이름만 줄임 (나머지 타일은 원래 크기 유지)
+      for (var t = 0; t < measured.list.length; t++) {
+        var item = measured.list[t];
+        if (item.ratio <= 1.0) continue;
+        var el2 = item.el;
+        for (var it2 = 0; it2 < 4; it2++) {
+          var mm = ratios([el2]);
+          if (!mm.list.length || mm.list[0].ratio <= 1.0) break;
+          var nx = Math.max(6, mm.baseFont / mm.list[0].ratio * 0.98);
+          if (nx >= mm.baseFont) break;
+          el2.style.fontSize = nx.toFixed(2) + 'px';
+        }
+      }
+    }
+  }
+  function schedule(){
+    if (scheduled) clearTimeout(scheduled);
+    scheduled = setTimeout(run, 40);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', schedule);
+  else schedule();
+  window.addEventListener('load', schedule);
+  window.addEventListener('resize', schedule);
+  window.addEventListener('orientationchange', schedule);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+  if (window.MutationObserver) {
+    document.querySelectorAll('.lt-grid').forEach(function(g){
+      new MutationObserver(schedule).observe(g, {childList: true, subtree: true});
+    });
+  }
 })();
 </script>
 </body>
