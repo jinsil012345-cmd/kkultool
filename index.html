@@ -886,6 +886,11 @@ main > .container{
   .lt-hint{font-size:10px;}
 }
 
+/* ---------- anchor scroll (#all-tools) ---------- */
+html{scroll-behavior:smooth;}
+#all-tools{scroll-margin-top:0;}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+
 
 /* ---------- guides section (main) ---------- */
 .guides{margin-top:26px;}
@@ -1698,10 +1703,10 @@ main > .container{
     <nav class="nav">
       <a class="logo" href="#" id="logoHome" aria-label="꿀툴저장소 홈"><span class="logo-emblem" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#0E1320" stroke="#C8FF00" stroke-width="2.6"/><g transform="translate(4.45 4.45) scale(1.35) rotate(-45 13 13)"><path d="M20.59 13.41 12 22l-8-8V4h10l6.59 6.59a2 2 0 0 1 0 2.82Z" fill="#C8FF00"/><circle cx="7.6" cy="7.6" r="1.7" fill="#0E1320"/></g></svg></span><span class="logo-text"><span class="logo-name"><span class="logo-honey">꿀</span>툴저장소</span><span class="logo-sub">AI TOOL ARCHIVE</span></span></a>
       <div class="nav-links">
-        <a class="active" href="#" data-navcat="all">전체 툴</a>
-        <a href="#" data-navcat="video">영상/쇼츠 AI</a>
-        <a href="#" data-navcat="writing">글쓰기/마케팅</a>
-        <a href="#" data-navcat="seo">SEO/리서치</a>
+        <a class="active" href="#all-tools" data-navcat="all">전체 툴</a>
+        <a href="categories/video-shorts.html">영상/쇼츠 AI</a>
+        <a href="categories/writing-seo.html#writing">글쓰기/마케팅</a>
+        <a href="categories/writing-seo.html#seo">SEO/리서치</a>
         <a href="#how">이용 방법</a>
         <a href="#guides">비교 가이드</a>
       </div>
@@ -1765,9 +1770,9 @@ main > .container{
     <section class="hub" id="explore" aria-labelledby="hubTitle">
       <div class="hub-head">
         <h2 id="hubTitle">기능별로 골라보기</h2>
-        <p>카테고리를 고르면 아래 로고 타일과 상세 카드가 함께 바뀌어요.</p>
+        <p>기능별 카드를 누르면 전용 페이지에서 로고 타일과 요금 카드를 한눈에 볼 수 있어요. 아래 상황별 탭은 이 화면에서 바로 필터링돼요.</p>
       </div>
-      <div class="kat-grid" id="catCards" role="tablist" aria-label="기능별 카테고리"><button type="button" class="kat is-on" role="tab" aria-selected="true" data-hubcat="all"><span class="kat-pill tone-gray"><svg><use href="#i-grid"></use></svg><span>전체</span></span><span class="kat-sub">34개 툴 전체 비교하기 <span aria-hidden="true">→</span></span></button><button type="button" class="kat" role="tab" aria-selected="false" data-hubcat="chat"><span class="kat-pill tone-blue"><svg><use href="#i-chat"></use></svg><span>대화·검색</span></span><span class="kat-sub">5개 툴 비교하기 <span aria-hidden="true">→</span></span></button><button type="button" class="kat" role="tab" aria-selected="false" data-hubcat="video"><span class="kat-pill tone-pink"><svg><use href="#i-play"></use></svg><span>영상·쇼츠 AI</span></span><span class="kat-sub">9개 툴 비교하기 <span aria-hidden="true">→</span></span></button><button type="button" class="kat" role="tab" aria-selected="false" data-hubcat="code"><span class="kat-pill tone-green"><svg><use href="#i-code"></use></svg><span>코딩·생산성</span></span><span class="kat-sub">5개 툴 비교하기 <span aria-hidden="true">→</span></span></button><button type="button" class="kat" role="tab" aria-selected="false" data-hubcat="design"><span class="kat-pill tone-purple"><svg><use href="#i-image"></use></svg><span>이미지·디자인</span></span><span class="kat-sub">4개 툴 비교하기 <span aria-hidden="true">→</span></span></button><button type="button" class="kat" role="tab" aria-selected="false" data-hubcat="audio"><span class="kat-pill tone-yellow"><svg><use href="#i-music"></use></svg><span>음악·음성 AI</span></span><span class="kat-sub">2개 툴 비교하기 <span aria-hidden="true">→</span></span></button><button type="button" class="kat" role="tab" aria-selected="false" data-hubcat="writing_seo"><span class="kat-pill tone-gray"><svg><use href="#i-pen"></use></svg><span>글쓰기·SEO</span></span><span class="kat-sub">9개 툴 비교하기 <span aria-hidden="true">→</span></span></button></div>
+      <div class="kat-grid" id="catCards" aria-label="기능별 카테고리"><a class="kat is-on" href="#all-tools" data-hubcat="all"><span class="kat-pill tone-gray"><svg><use href="#i-grid"></use></svg><span>전체</span></span><span class="kat-sub">34개 툴 전체 비교하기 <span aria-hidden="true">→</span></span></a><a class="kat" href="categories/chat-search.html" data-hubcat="chat"><span class="kat-pill tone-blue"><svg><use href="#i-chat"></use></svg><span>대화·검색</span></span><span class="kat-sub">5개 툴 비교하기 <span aria-hidden="true">→</span></span></a><a class="kat" href="categories/video-shorts.html" data-hubcat="video"><span class="kat-pill tone-pink"><svg><use href="#i-play"></use></svg><span>영상·쇼츠 AI</span></span><span class="kat-sub">9개 툴 비교하기 <span aria-hidden="true">→</span></span></a><a class="kat" href="categories/coding-productivity.html" data-hubcat="code"><span class="kat-pill tone-green"><svg><use href="#i-code"></use></svg><span>코딩·생산성</span></span><span class="kat-sub">5개 툴 비교하기 <span aria-hidden="true">→</span></span></a><a class="kat" href="categories/image-design.html" data-hubcat="design"><span class="kat-pill tone-purple"><svg><use href="#i-image"></use></svg><span>이미지·디자인</span></span><span class="kat-sub">4개 툴 비교하기 <span aria-hidden="true">→</span></span></a><a class="kat" href="categories/music-voice.html" data-hubcat="audio"><span class="kat-pill tone-yellow"><svg><use href="#i-music"></use></svg><span>음악·음성 AI</span></span><span class="kat-sub">2개 툴 비교하기 <span aria-hidden="true">→</span></span></a><a class="kat" href="categories/writing-seo.html" data-hubcat="writing_seo"><span class="kat-pill tone-gray"><svg><use href="#i-pen"></use></svg><span>글쓰기·SEO</span></span><span class="kat-sub">9개 툴 비교하기 <span aria-hidden="true">→</span></span></a></div>
       <div class="lt-head">
         <h3 id="tileTitle">전체 AI 툴 로고 타일 34개</h3>
         <span class="lt-hint">로고 타일을 누르면 상세 페이지로 이동</span>
@@ -1806,7 +1811,7 @@ main > .container{
     </section>
 
     <!-- quick filter tabs -->
-    <div class="tabs-wrap">
+    <div class="tabs-wrap" id="all-tools">
       <div class="tabs-row" role="tablist" aria-label="상황별 AI 툴 필터">
         <button class="tab active" role="tab" data-cat="all" aria-selected="true"><svg><use href="#i-grid"/></svg>전체<span class="cnt" data-count="all">0</span></button>
         <button class="tab" role="tab" data-cat="chat" aria-selected="false"><svg><use href="#i-chat"/></svg>대화·검색<span class="cnt" data-count="chat">0</span></button>
@@ -3135,15 +3140,15 @@ main > .container{
     renderHub(list);
   }
 
-  /* ---------- 기능별 골라보기 허브 (카테고리 카드 + 로고 타일) ---------- */
+  /* ---------- 기능별 골라보기 허브 (기능별 전용 페이지 이동 카드 + 로고 타일) ---------- */
   var HUB_CATS = [
-    { key:'all',         label:'전체',        icon:'grid',  tone:'gray',   all:true },
-    { key:'chat',        label:'대화·검색',    icon:'chat',  tone:'blue'   },
-    { key:'video',       label:'영상·쇼츠 AI', icon:'play',  tone:'pink'   },
-    { key:'code',        label:'코딩·생산성',  icon:'code',  tone:'green'  },
-    { key:'design',      label:'이미지·디자인', icon:'image', tone:'purple' },
-    { key:'audio',       label:'음악·음성 AI', icon:'music', tone:'yellow' },
-    { key:'writing_seo', label:'글쓰기·SEO',   icon:'pen',   tone:'gray'   }
+    { key:'all',         label:'전체',        icon:'grid',  tone:'gray',   all:true, href:'#all-tools' },
+    { key:'chat',        label:'대화·검색',    icon:'chat',  tone:'blue',   href:'categories/chat-search.html' },
+    { key:'video',       label:'영상·쇼츠 AI', icon:'play',  tone:'pink',   href:'categories/video-shorts.html' },
+    { key:'code',        label:'코딩·생산성',  icon:'code',  tone:'green',  href:'categories/coding-productivity.html' },
+    { key:'design',      label:'이미지·디자인', icon:'image', tone:'purple', href:'categories/image-design.html' },
+    { key:'audio',       label:'음악·음성 AI', icon:'music', tone:'yellow', href:'categories/music-voice.html' },
+    { key:'writing_seo', label:'글쓰기·SEO',   icon:'pen',   tone:'gray',   href:'categories/writing-seo.html' }
   ];
   var catCards = document.getElementById('catCards');
   var logoTiles = document.getElementById('logoTiles');
@@ -3153,16 +3158,11 @@ main > .container{
     return TOOLS.filter(function(t){ return matchCat(t, key); }).length;
   }
   function renderCatCards(){
-    var htmlStr = HUB_CATS.map(function(c){
-      var on = state.cat === c.key;
-      var n = hubCount(c.key);
-      var sub = (c.all ? n + '개 툴 전체 비교하기' : n + '개 툴 비교하기');
-      return '<button type="button" class="kat' + (on ? ' is-on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-hubcat="' + c.key + '">' +
-        '<span class="kat-pill tone-' + c.tone + '"><svg><use href="#i-' + c.icon + '"/></svg><span>' + esc(c.label) + '</span></span>' +
-        '<span class="kat-sub">' + sub + ' <span aria-hidden="true">→</span></span>' +
-      '</button>';
-    }).join('');
-    catCards.innerHTML = htmlStr;
+    /* 카테고리 카드는 실제 <a> 링크(전용 페이지 이동) — 여기서는 활성 필터 표시만 갱신 */
+    var activeKey = (state.cat === 'writing' || state.cat === 'seo') ? 'writing_seo' : state.cat;
+    catCards.querySelectorAll('[data-hubcat]').forEach(function(el){
+      el.classList.toggle('is-on', el.getAttribute('data-hubcat') === activeKey);
+    });
   }
   function renderHub(list){
     renderCatCards();
@@ -3183,10 +3183,10 @@ main > .container{
     tileTitle.textContent = (state.cat === 'all' ? '전체 AI 툴' : label) + ' 로고 타일 ' + list.length + '개';
   }
   catCards.addEventListener('click', function(ev){
-    var btn = ev.target.closest('[data-hubcat]');
-    if (!btn) return;
-    state.cat = btn.getAttribute('data-hubcat');
-    render();
+    /* '전체' 카드는 #all-tools 로 스크롤(기본 앵커 이동은 그대로) + 필터가 걸려 있으면 전체로 초기화 */
+    var all = ev.target.closest('a[data-hubcat="all"]');
+    if (!all) return;
+    if (state.cat !== 'all' || state.onlySaved) { state.cat = 'all'; state.onlySaved = false; render(); }
   });
 
   /* ---------- interactions ---------- */
@@ -3281,9 +3281,11 @@ main > .container{
   document.querySelectorAll('[data-navcat]').forEach(function(a){
     a.addEventListener('click', function(ev){
       ev.preventDefault();
-      state.cat = a.getAttribute('data-navcat');
-      document.querySelector('.tabs-wrap').scrollIntoView({behavior:'smooth', block:'start'});
+      state.cat = 'all';
+      state.onlySaved = false;
       render();
+      var at = document.getElementById('all-tools');
+      if (at) { at.scrollIntoView({behavior:'smooth', block:'start'}); try { history.replaceState(null, '', '#all-tools'); } catch(e){} }
     });
   });
 
