@@ -34,10 +34,14 @@
 <meta name="twitter:description" content="Surfer SEO(상위 문서를 분석해 콘텐츠 점수를 올려주는 SEO 라이터) 공식 요금 페이지에서 직접 확인한 2026년 12월 16일 기준 요금 정리. 유료 전용 · 무료 플랜 없음. 연간 결제 할인 표기 없음. SEO/리서치 카테고리 AI 툴.">
 <meta name="twitter:image" content="https://jinsil012345-cmd.github.io/kkultool/og-image.png">
 <link rel="icon" type="image/svg+xml" href="../logos/v1a_tile.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:'Pretendard';src:url('../fonts/Pretendard-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap;}
 @font-face{font-family:'Pretendard';src:url('../fonts/Pretendard-SemiBold.ttf') format('truetype');font-weight:600;font-style:normal;font-display:swap;}
 @font-face{font-family:'Pretendard';src:url('../fonts/Pretendard-Bold.ttf') format('truetype');font-weight:700 900;font-style:normal;font-display:swap;}
+@font-face{font-family:'JuaLocal';src:url('../fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap;}
 :root{
   --ink:#0B0E17;--ink-2:#151A28;--lime:#D4FF3F;--paper:#F4F3EE;--card:#FFFFFF;--line:#E7E4DB;
   --text:#0B0E17;--text-2:#4C5262;--muted:#7A8090;--green:#0B8F5A;--coral:#E8451F;--blue:#3D6BFF;
@@ -54,8 +58,13 @@ svg{display:block;flex:none;}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(560px 320px at 92% -8%, rgba(212,255,63,.22), transparent 64%),radial-gradient(480px 340px at -12% 108%, rgba(61,107,255,.24), transparent 64%);pointer-events:none;}
 .hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.11) 1px, transparent 1.2px);background-size:22px 22px;-webkit-mask-image:linear-gradient(105deg, transparent 46%, #000 82%);mask-image:linear-gradient(105deg, transparent 46%, #000 82%);pointer-events:none;opacity:.65;}
 .nav{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;height:60px;}
-.logo{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:18px;letter-spacing:-.03em;color:#fff;white-space:nowrap;flex-shrink:0;}
-.logo img{width:30px;height:30px;display:block;}
+.logo{display:inline-flex;align-items:center;gap:9px;color:#fff;white-space:nowrap;flex-shrink:0;}
+.logo-emblem{width:36px;height:36px;flex:none;display:block;}
+.logo-emblem svg{width:100%;height:100%;display:block;}
+.logo-text{display:flex;flex-direction:column;gap:3px;line-height:1;min-width:0;white-space:nowrap;}
+.logo-name{display:block;font-family:'Jua','JuaLocal','Pretendard',sans-serif;font-weight:400;font-size:20px;line-height:1;letter-spacing:.005em;color:#fff;white-space:nowrap;}
+.logo-honey{color:#FFD43B;}
+.logo-sub{display:block;font-family:'Pretendard',sans-serif;font-size:7.5px;font-weight:700;letter-spacing:.16em;color:#9AA3B5;line-height:1;white-space:nowrap;}
 .nav-back{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.2);font-size:12.5px;font-weight:600;color:#DDE2EC;white-space:nowrap;flex:none;}
 .nav-back .nb-short{display:none;}
 .nav-back:hover{border-color:var(--lime);color:var(--lime);}
@@ -78,6 +87,11 @@ main{padding-top:18px;}
 .panel{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow-card);}
 .panel-head{display:flex;align-items:center;gap:12px;}
 .tile{width:52px;height:52px;border-radius:15px;background:var(--tile,#0B0E17);color:var(--tilefg,#fff);display:grid;place-items:center;font-size:21px;font-weight:700;letter-spacing:-.02em;flex:none;}
+.brand-badge{display:grid;place-items:center;overflow:hidden;flex:none;background:var(--tile,#0B0E17);color:var(--tilefg,#fff);}
+.brand-badge .b-art{display:block;flex:none;max-width:100%;max-height:100%;}
+.brand-badge .b-art.b-full{width:100%!important;height:100%!important;object-fit:cover;}
+.p-badge{width:52px;height:52px;border-radius:15px;}
+.rel-tile.brand-badge{width:36px;height:36px;border-radius:11px;}
 .p-name{font-size:19px;font-weight:700;letter-spacing:-.025em;line-height:1.3;}
 .p-cat{margin-top:2px;font-size:12px;color:var(--muted);letter-spacing:-.012em;}
 .hot{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--coral);background:#FFEDE5;padding:3px 8px;border-radius:6px;line-height:1.45;white-space:nowrap;flex:none;}
@@ -128,6 +142,15 @@ main{padding-top:18px;}
 .all-link{margin-top:14px;display:flex;justify-content:center;}
 .all-link a{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 18px;border-radius:13px;background:var(--ink);color:var(--lime);font-size:13.5px;font-weight:700;letter-spacing:-.015em;}
 
+.guide-links{margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;}
+.guide-link{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;transition:transform .15s ease, box-shadow .15s ease;min-width:0;}
+.guide-link:hover{transform:translateY(-2px);box-shadow:var(--shadow-card);}
+.gl-ico{width:36px;height:36px;border-radius:11px;background:#F4F3EE;display:grid;place-items:center;font-size:17px;flex:none;}
+.gl-body{display:flex;flex-direction:column;min-width:0;}
+.gl-body b{font-size:13.5px;font-weight:700;letter-spacing:-.02em;line-height:1.35;}
+.gl-body span{font-size:11.5px;color:var(--text-2);margin-top:2px;line-height:1.45;word-break:keep-all;}
+.gl-arrow{margin-left:auto;color:var(--muted);font-size:14px;flex:none;}
+
 .kb{margin-top:26px;position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 18px;border-radius:20px;background:var(--ink);color:#fff;border:1px solid rgba(255,255,255,.08);box-shadow:0 16px 32px -24px rgba(11,14,23,.5);}
 .kb::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(360px 220px at 96% 0%, rgba(255,212,59,.24), transparent 68%),radial-gradient(300px 200px at 0% 110%, rgba(212,255,63,.16), transparent 68%);}
 .kb>*{position:relative;z-index:1;}
@@ -154,14 +177,19 @@ main{padding-top:18px;}
   .actions{flex-direction:row;}
   .actions .cta{flex:1;}
   .rel-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .guide-links{grid-template-columns:repeat(2,minmax(0,1fr));}
   .fact{grid-template-columns:140px minmax(0,1fr);}
+  .logo-emblem{width:44px;height:44px;}
+  .logo-name{font-size:27px;}
+  .logo-sub{font-size:9px;letter-spacing:.18em;}
 }
 @media (max-width:480px){
   .container{padding:0 14px;}
   .hero{border-radius:0 0 24px 24px;padding-bottom:24px;}
   .nav{height:auto;min-height:56px;padding:8px 0;gap:8px;}
-  .logo{font-size:16px;gap:7px;}
-  .logo img{width:26px;height:26px;}
+  .logo-emblem{width:34px;height:34px;}
+  .logo-name{font-size:19px;}
+  .logo-sub{font-size:7px;letter-spacing:.14em;}
   .nav-back{height:auto;min-height:34px;padding:6px 10px;font-size:11.5px;line-height:1.2;}
   .nav-back .nb-full{display:none;}
   .nav-back .nb-short{display:inline;}
@@ -257,9 +285,9 @@ main{padding-top:18px;}
 <header class="hero">
   <div class="container">
     <nav class="nav" aria-label="상단">
-      <a class="logo" href="../index.html">
-        <img src="../logos/v1a_dark.svg" alt="" aria-hidden="true" width="30" height="30">
-        꿀툴저장소
+      <a class="logo" href="../index.html" aria-label="꿀툴저장소 홈">
+        <span class="logo-emblem" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#0E1320" stroke="#C8FF00" stroke-width="2.6"/><g transform="translate(4.45 4.45) scale(1.35) rotate(-45 13 13)"><path d="M20.59 13.41 12 22l-8-8V4h10l6.59 6.59a2 2 0 0 1 0 2.82Z" fill="#C8FF00"/><circle cx="7.6" cy="7.6" r="1.7" fill="#0E1320"/></g></svg></span>
+        <span class="logo-text"><span class="logo-name"><span class="logo-honey">꿀</span>툴저장소</span><span class="logo-sub">AI TOOL ARCHIVE</span></span>
       </a>
       <a class="nav-back" href="../index.html"><span class="nb-full">← 전체 AI 툴 34개</span><span class="nb-short">← 전체 툴</span></a>
     </nav>
@@ -282,7 +310,10 @@ main{padding-top:18px;}
 
     <article class="panel">
       <div class="panel-head">
-        <div class="tile" style="--tile:#0B8F5A;--tilefg:#FFFFFF;">S</div>
+        <span class="brand-badge p-badge" style="--tile:#FFF0EE;--tilefg:#0B0E17;"><svg class="b-art" viewBox="0 0 16 16" aria-hidden="true" style="width:64%;height:64%"><path d="M12.2868 0C14.3375 0 16 1.65933 16 3.70621L16 4.68326L14.3396 5.19268V3.7001C14.3363 2.5713 13.4185 1.65725 12.2868 1.65725H3.71322C2.57947 1.65725 1.66039 2.5746 1.66039 3.70621V7.65807C1.66039 8.34465 1.66039 8.68794 1.47134 8.94334C1.2823 9.19874 0.953546 9.2996 0.296032 9.50133L2.88854e-06 9.59215L9.18169e-06 3.70621C9.18169e-06 1.65933 1.66247 0 3.71322 0H12.2868Z" fill="#FF5B49"/>
+<path d="M15.704 6.50479L16 6.41397L16 12.2938C16 14.3407 14.3375 16 12.2868 16H3.71321C1.66246 16 0 14.3407 0 12.2938L1.0381e-06 11.3229L1.66039 10.8134V12.2998C1.66364 13.4287 2.58147 14.3428 3.71321 14.3428H12.2868C13.4205 14.3428 14.3396 13.4254 14.3396 12.2938V8.34805C14.3396 7.66147 14.3396 7.31818 14.5287 7.06278C14.7177 6.80738 15.0465 6.70652 15.704 6.50479Z" fill="#FF5B49"/>
+<path d="M4.47401 10.5116V7.41709C4.47401 6.60157 4.64458 6.43134 5.46163 6.43134H5.76717C6.5843 6.43134 6.75479 6.60152 6.75479 7.41709V10.5116C6.75479 11.3271 6.5843 11.4973 5.76717 11.4973H5.46163C4.64458 11.4973 4.47401 11.3271 4.47401 10.5116Z" fill="#FF5B49"/>
+<path d="M10.2327 4.50452C9.41563 4.50452 9.24505 4.67475 9.24505 5.49028V10.5115C9.24505 11.3271 9.41563 11.4973 10.2327 11.4973H10.5382C11.3553 11.4973 11.5258 11.3271 11.5258 10.5115V5.49028C11.5258 4.6747 11.3553 4.50452 10.5382 4.50452H10.2327Z" fill="#FF5B49"/></svg></span>
         <div>
           <div class="p-name">Surfer SEO</div>
           <div class="p-cat">SEO/리서치 · 공식 사이트</div>
@@ -318,10 +349,18 @@ main{padding-top:18px;}
     <section class="related" aria-labelledby="relTitle">
       <h2 class="sec-h" id="relTitle">같은 카테고리 · SEO/리서치 AI 툴</h2>
       <div class="rel-grid">
-        <a class="rel-card" href="semrush.html"><span class="rel-tile" style="--tile:#F4652A;--tilefg:#FFFFFF;">S</span><span class="rel-body"><b>Semrush</b><span class="rel-sum">경쟁사 키워드와 AI 검색 노출까지 보는 SEO 필수 툴</span><span class="rel-off">무료 체험 · 무료 체험 제공</span></span></a><a class="rel-card" href="ahrefs.html"><span class="rel-tile" style="--tile:#2C6EF2;--tilefg:#FFFFFF;">A</span><span class="rel-body"><b>Ahrefs</b><span class="rel-sum">백링크 데이터가 강한 SEO 툴 — 키워드 분석·사이트 진단</span><span class="rel-off">무료 도구 · 무료 SEO 도구 제공</span></span></a><a class="rel-card" href="ubersuggest.html"><span class="rel-tile" style="--tile:#DB2777;--tilefg:#FFFFFF;">U</span><span class="rel-body"><b>Ubersuggest</b><span class="rel-sum">처음 배우는 SEO에 딱 — 키워드·경쟁사 분석 한 화면</span><span class="rel-off">7일 무료 · 7일 무료 체험</span></span></a>
+        <a class="rel-card" href="semrush.html"><span class="brand-badge rel-tile" style="--tile:#FFF0E8;--tilefg:#FF642D;"><svg class="b-art" viewBox="0 0 24 24" fill="#FF642D" fill-rule="evenodd" aria-hidden="true" style="width:64%;height:64%"><path d="M20.698 11.911c0 .444-.226.516-.79.516-.596 0-.706-.1-.77-.554-.118-1.152-.896-2.13-2.201-2.24-.418-.034-.518-.19-.518-.706 0-.48.074-.708.446-.708 2.265.01 3.833 1.832 3.833 3.69v.002zm3.3 0c0-3.456-2.338-7.11-7.74-7.11H5.52c-.218 0-.354.11-.354.31 0 .109.082.209.156.26.388.31.97.654 1.73 1.036.743.372 1.323.616 1.903.852.246.1.336.208.336.344 0 .19-.136.308-.4.308H.372c-.254 0-.372.164-.372.326 0 .136.044.254.162.372.69.726 1.796 1.596 3.4 2.604 1.466.91 2.98 1.74 4.533 2.492.236.11.308.236.308.372-.008.154-.126.28-.4.28H4.1c-.216 0-.344.12-.344.3 0 .1.08.226.19.326.888.808 2.311 1.688 4.207 2.494 2.53 1.08 5.094 1.721 7.98 1.721 5.465 0 7.867-4.087 7.867-7.289l-.002.002zm-7.133 5.104c-2.794 0-5.132-2.276-5.132-5.114 0-2.794 2.33-5.04 5.132-5.04 2.863 0 5.111 2.24 5.111 5.04a5.086 5.086 0 0 1-5.111 5.114z"/></svg></span><span class="rel-body"><b>Semrush</b><span class="rel-sum">경쟁사 키워드와 AI 검색 노출까지 보는 SEO 필수 툴</span><span class="rel-off">무료 체험 · 무료 체험 제공</span></span></a><a class="rel-card" href="ahrefs.html"><span class="brand-badge rel-tile" style="--tile:#FFF3EA;--tilefg:#0B0E17;"><svg class="b-art b-full" viewBox="0 0 429 512" aria-hidden="true"><path d="M47.6279 0V95.2558L303.628 95.0467V202.419L161.255 202.628C58.4102 202.628 0 256.524 0 355.168C0 453.813 58.4102 512 161.255 512H168.657C225.429 512 269.083 489.18 303.628 455.47V500.093H428.651V0H47.6279ZM200.734 419.294C148.068 419.294 124.223 398.741 124.223 355.168C124.223 311.596 148.088 292.679 200.734 291.871H304.408C304.408 363.394 271.502 415.192 200.734 419.294Z" fill="#FF8D00"/></svg></span><span class="rel-body"><b>Ahrefs</b><span class="rel-sum">백링크 데이터가 강한 SEO 툴 — 키워드 분석·사이트 진단</span><span class="rel-off">무료 도구 · 무료 SEO 도구 제공</span></span></a><a class="rel-card" href="ubersuggest.html"><span class="brand-badge rel-tile" style="--tile:#FFF1E6;--tilefg:#0B0E17;"><img class="b-art" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAd+klEQVR42u19eXib1ZX377yvFkuWd8u74zjeJWeDhIQkkIU0ECglQEg7KUsL/Tp0gJbwUZ6hneXpTIdSoEALDNtHhzITaPgS1gANISEYAgGykcTy7sSxHceWd8va33vnD8nC2hzZlmQ58e95HDuvlruc3z333HPPPZdwnkKvLy4iks9jjM8l4nMAzAYoG0AagFQiotHv55z3AOgB0ElEpzhnzQAdY4yO19TUNJyv/UTnS0N0uqJiQH4VEdYCWEZE2nB9t5sc+4n4HkkSPjifCDGtCVBaWloolws3A9hERJXRKpdzXgPw7Zw7XzEYmhpnCBBdCJWVFddxzu8GsNpXlQdsJBGICCByNdj9EQLA8e0/rl8c3P0TGhnYJ5zjGYOh7k0AzhkCREzF6xSCIN3OOT1ARIVjMkQQ3EJ3/Z7wSAcHZwycczDGzkEEtBCxhxkT/2wwGOwzBAhjHfX68h8A9DsiFIwpdEGAQBSxZnHOwBg7Bxl4K0C/PnGiZisANkOASY36kgVE4nNEtCSYahcEAYIgBGxKRooG+doU5KQnIyNJg7SkeGji4hCvUkAmCp73OSUGs9WOIYsVPQPDMA6YcKZnAK1dfejsGwqoG0aIEHyq4AedTtxZW1t7aIYA40RxcbFSqRR/A9D9RCQGFLwo+o32JE0c5s3JQ2VBFkrzM6FRKSddl2GLHXXtnag+1YFvmtowYLJ6vc44A5OkgETgnDOA/9Fksv6qpaXFOkOAEFBRUaEXRf4qQPMCvS6KoteIVypkWFxWgGX6QhTlaN2kiJT1D5zs6MZ+QzO+rj0Fi+1bm48xKahG4JzXcC5tNhgajs4QYAxUVlbcwjl/jojUgeZ4QRThtuORkqDGlYsqsLxyDuIU8qjX1WZ34nNDM3YfqoWx3+SZGiRJCmgjcM6tAN1dXV3z0gwBAgzsysryhwG6P8BE7xr15JqzUzQqXLdiPi6tmO3WBFMLxhgO1JzCO58fR8/gsMdYlIJPC09XV9feC0CaIYBnvpf9lYg2BJrrRZkMBIJMJmD9JXpctVgHhUyMubnUIUnYfbAWOw+cgMMpgbu1AQ+4YmDv9fQMburo6DBf0ATIzs5Wp6Ym7SSi1YFUviiKAAgleVr86MqlyEhOiPk1a/eACS/v+hJ1rZ0AAIlJYJIUSBPst1js1zQ3Nw9ckAQYS/guQ08ECcANKxZg3aIKL+NOLgqQiSJkogCBRqxxQJIYJMbgkBhYiJ68kDqJCHJRgCgIkAkEwV3oSJkOSYJDYl7G4u7DNXjj06OQJNeSUZKcgUjwlcViXzeVJJgSAri9ejsB4Tt+wpfJIJCAhPg4/OzaFSjJzQAAqBRyJKgUUCnkEIVzV9shMdidEuwOJ+xOl4AcEhvTxUsAZKIIuShAIRehkIlQykTIZOI5O4pxDovdCZPFBrPNAQ6guaMHz75ThX6TBYwzSM5AJEAV5/SdqfIeTgUBqLKy4i8Abgkm/DxtMu7ZsAqpiWrEyWVIS1BBKZeFaSnHITGX358xDkFwrStEgSblNvYin1NCj8kCs82BfpMZT731CU539oFzBmdAEvDt1dW1m+DelYiq9R390V/+IBHdF0ztl+Rpcd/GNUiMj0NaggraxHgvr1041LkgEESBIBMFiG6VTmH0H4iCAE2cAjJRBAdhcVkBmjt60DNoBgnkZxgSkU6rTSOjsWffeU0Avb58HRH+7LuDNyL8svxM/OKG1YiPUyInRYP4OAWmM5RyERqlHHaJ4aKSWWg6043e4CRYqdWmHTYae+rPSwLodLosIr6biDT+1r4MhVlp2LJxDeLjFMhJTYjJpd7EtYESDolhYXE+6ts60TdkAQh+9ggRrkpMTN7a29s7GK36Rc2TQsRf8o3SIbeTR5uswT3Xr4JG5RJ+OFV+bJCAkJ2iQYJaiXs2rEJWaiJEQQzgyKKUuDjZf0fTNhOjM/rLfiQI9Evf5zK5HCqFHP/3piuQnZqAnNTEkCz86QgigiZOASfjKM/PxBc1J13GqN+qhGZrtentRmP34fOCADqdLpUI7/r690cs/jvWL4OuIPu8HPmBSBCvVIBIQGZKAr6uPQ0iCrR3cFlCQuJ/9fX1DU97AmRkpD1CRKv85n1BxIq5Rfju0krkpCZAfp7M+eecc4kQr5QjXh2HIbMVpzr7PMvTUUSJE0VZqtHY/c60tgFckbr4mV+hooiUBDU2rbwIGUnx543BFypkooCsZA1uvGwh0pLiIYr+oWtE/Mc6XbFuWhOASP5vvgEdontL9+/WLEJuWiLUSjkuRMTJZchNS8TNaxcDIAiC6DtdCID479OWAHPnlswBsMnfCSOiYnYWlusKkRwfhwsZiWollpbPxvziPE8gq09/Xa/Xl1RMSwIwJtznO/oF0fXf76+8CNqkeMwA0CaqsenyhSCCe/fTiwDEuXDftCOATqfTAHSr3+gnAQtL8rCoJP+8Xe5NZGWwsCgHi8sKAoaxE9EPCwoKkqcVAYj494kowdvyd7F742ULoFLIZiQ/Ckq5DJtWLvTSkqMIoNJoVD+cZlMA/6H/3C+gMCsNS8pmzUg8ABYU5aIsPwNC4MMs04cAOp0uC4DXup/cLs9rL9WHddftvJoKAFy7RO/xk/gMoEsrK4vyp4kGkNb77va5HD/A2oWlM5IeA6sXlEIuEzwDxkunctl3pwUBiOhqX/VPAC4qyUd8nHJGymP5BhQyXOKeIn1JwLl3v8YwAXCZ7+iXJIblusIZCYeAZbpCMEnyO+AiCFgeCXmF9QsrKipKAMr01QCMSbi4dMb4CwWLywrAGAtgK1FKWVmZPsY1gLTQ17RhjCE9SYOctKQZ6YaAtMR45KQlBSSBTEYLY5oAROJcn+kAjDGU5WfOSHYcKMvPDHIEnc+PcQLwUm/DxfW7KCd9RqrjQFG2q7/8Q4SpONaNQB9Lz9WEvPTkGamOA3naZO8RFLR/Y48AOYEeZqUmzkh1HMhKDWovZcU6AdICPUzRqGekOg4kBd8mT0eYA0bDuitDRAFrnjjOff/uARPq2rpwurMXJosNFrsDCpkItVKBZI0K6Uka5GmTkZ2WBLkonocEUAXrXyooKEhqaWnpjzkCjLVlGYqQ+obM2PnlCXx8pB6NZ4yhqS+BkJWSiMKsNJTlZ7p/MpCaML1jDWRRJPWU78v2mcx4+W8H8O6B43BK40uqxRjHmZ4BnOkZwP7qZs/zysIcPLBpLWZnpUW07g5JQr/JApPZBidjroBPlQLpiZpJRTjHRXG7fEoJ8NHhWjyx42MMmcObP+nEyTPY8uwO/Pc/3haWRFH9Jgvq2jrR2G5Em7EPrcZ+tBr70DdkDqrx5uSk46KSfFw+txj62dmxq22mquDnd36GrXu+jtj39wwO46PDtdiwfGK+kwM1p/DelydQ03IWXf1D49YMda2dqGvtxGt7D2JOdjo2r1mEtReXRzSJ1bQhwKH60xEV/gi6PMmbxoftVUfwpzf3ha0ezR3d+O3Wv2HbvkN44PvfiSnP6JQcxak6Fp38yrMzU8f9mSGzFc+9+1lE6tPQbsSdT/4Vb372zYWtAULJghAfp8D8ojzka1OgVsoxZLFhyGzFwLDFY/iNZTSW5GqxegIBKI1numF3Ri7ns8QYntixF8kaFVYvKL0wCbCkvABv7Q88CnLTk3HzFYuxblHFmMfFGOPo6B1A05lu13zb1omTHT0AAcv1Rfg/Vy+bkI8gQR2doJXtVUcuXAIsryzChuXzvUhABGxesxi3X3VpSOcEBYGQm56M3PRkXD4vfHskRdlalORmoKG9K+TPaFRKaOKU4ODoHhiGxM69nDVO0D45b1YB921cg9ULSnGwrgUyUcCKucUoydVOeYcQAf9x+7X455d3elK9uTRDHMryMlCSl4FZ2hTkZ6QgNz0ZqQnxGG3Y2xxOGFrO4sODBnx4qBYOZ+B8kHNiZId0Sv0AC4vzsLA4L+bWxlmpiXhhy2Y0nulCv8mCvHSX2zkUKOUyT7t+dOWlePKNj7H/RJPXexQyGX505dIZAsQyiOBJUTdRZKYk4KHbv4f3v6rGG58eRZ/JjOIcLW6/6lKUx8hScIYAUSDSNUv0uGaJPibrJ8yI6MJG2AigVivmznRn5BHufp70FKDTlV4nCMI/AbQokg1vPGPE+19W42zvIDJSEnDVYt2Uz6MN7V1478tqdPUNISMlAdcs0U/abjgXRFFWVVlZfpAx9luDof7tSU9RE/1gRUVFgSDg/7kvahwT7z/0D5Palfvgq2r8fttuMPatD1EgwpaNa3DdsnlTIvz3DpzAo69/5JWUWiDCLzetxTVLJ3+F4eVbnjjnezjHR4zhJzU1NS1RnQJ0utL1gsCPhiL8yaKrfwiPvb7HS/iAKznzEzv2otXYF3Xhn+kZwB+27/HLSM44xx+270F7d3+0DMy1gsCP6nSl66NGAJ2ubLMgCG8TUXI0Gll1rBEOKbAzhTGOj4/WR50AVccag+5DOCWGT483RXGVQcmCILyt05VtjjgB9PrydYJALwMUtcxO/SbLmK8PDkf/Mq4+k3lSr0eABnJBoJf1+vJ1ESNAcXFxHoBXAwk/Pk6BH19xcUSaVpg9dlhXpMO+AtbpHGUWRrBOP77i4iBJtEkO4FW3nMJPAIVC9iwRpQUSwEv3bcaNyyOT0u7yecWYlZES8LWslESsvags6gRYvaAUuUEOu+SkJUV0l+/G5Tq8dN/mgMQnojSFQvZs2AlQUVGxVhDIL0HBrIxU/Omum5CTHrmDn3JRxKM/vd4viqY4R4vH7rxhSq6MU8pleOzvr0dpnveSryQ3A3+484awXW4RDDnpSfjTXTdhVoZ/wIsg0Hd1utIrwuoHEAT+oO+KMU4hw0N3XItkjQrgDDZH5G5By05LwgtbNqOurRNdfUPQJmtQlp85pfF1uenJeOG+zahv6/L4AUrzMiJep5F+Ttao8NAd1+Inf9gKq93powmEXwHYE5Jf4VxvKC0tLZTJhCd9n9+xfhkum1sMY78Jz7xThd9v3+e3VBvBD69YDMUkRwURkJ6kQUFmKrRJmpjINUREnjqlh7lO/7XrQMDnbx4woLNvCKV5mchJS4IgCDhUf9q3XoXJyamv9PT0nHM9es4pQC4Xr/N9plEpccOKBTjS2IbbHnnFc1feDCIPh1PCzgMncNsjr+BIYxtuWLEgoJMtkNwmaAPwVb5P1iwohUopx18+PACTxTYjlSmAyWLDXz48AJVSjjUBjU6+MlxGoJ9fcyTdy/wi14ojUR2HLRuWz0glCtiyYTkS1XFe/R8k/U5Im0ahTMx+68o57gQGP75yKdZeVIZUjQqS1YQn3to/I6EI44p5c7DuknnoNVmQr03xkse55DYhAhCR3wQz+vRqvjYF4AyD1hnhRAvxcQrEq+ICymMsuU3KEeRriMwgdjCZcwznJADnvNv32dm+wZlejyF09g2FJLeJaoBm3wc1p8/O9HoMIYg8msO1DPQ7xRmts30TgdXuwB/f+Bhbnt2Bv31tmNR37TpYgy3P7sDj2/di2Bq7y93A8uAhnb4NZRWwC8Bdox8ca25HQ3tXxMOfJoLHt+/1CP5Q/WlP9pDx4uTZHvzH1r95vmfIbMW/3np1zLW3ob0Lx5rbg8ktHDaAuItz9Po+f+rNT8B5bHXG4LAVHx6q8bZXegdx8mwPtlcdQe3pzjE/X9faiV0Ha9BnMvvNq3uP1qF3aDim2su5Sw4BnvdyLu4KiwYwGAx2vb78eYAeHP38aFMb/mfPV7hl7SUx0yGtxj6v/QilXAZDy1n8y8s7weHaT3jyHzZiYbF/6v193zTgX17eCcB13+/tV10KtVIBs83u6ezTXX0xlX/of/Z8haNNbYGo8bzBUGMP2zLQ4WCPc877fZ+/+N5+7DxwImY6xDcbmc3hxGsfH/QcR+cceObtKgwMe0cZnekZwH++U+X5v8QYXnx/v0f4nu9Xx84tZzsPnMCL7+0PZP33Oxzs8bAtAwGgvr6+G8ADgV57ZNtuPPVWFWwRPFMfKvK1KeeMxqlv68KtD7+C1z85jFNne7Bt3yHc8dhWnD3Hhd256ckozJr6A502pxNPvVWFR7btDvaWB9zyCgnj2r/U68u3E9GNgV7LSNYETcky2bDw8aC6pQNb/nO73x75ZKCQyfD4z27AvDm5URN0sLDwsfqZc76jurp2Y1gdQaPR2ztwK+f8q0CvdcXIeXd9QTaev3czVlQWQa1UQCGTQV+QHXK6+pK8DMwvykWcQgaVUo7l+jl4bssPoir8sTCG8L/q7R24dbzfN64ojY6ODrNKpVqnUineJaLLYnVdXJidhofu+J7XM4vNgaff/gQ7DxwPuHoRBMLfrV6EO9Yvm3a3mHPOP7VY7Nd2dHSMOxx53DlU+vr6bElJya+KIqUQ0ZhLgJEImXBEBE0WcpmI5fo5WD3ftXduttnhcDJkpyVh7UVl+Oeb12P1glIIMXKhZbCIIH/hs2dsNunmpqamCa1RJySVxsZGG4C7dbrSN4jEPxFBPxYBYgmzs9KwZeOamB7RI/YLEXldK++z1q/mXPq5wVC/dzJlTWpYugufp9OVXksk/D0RrQ9EgmAne2YQGE53fwUiAOf4iHPpaYOh/l0AbLJlhUMvM/cp1bf1+nKLb8ZwEgQMDFtnUsaPAwPDFtflkT4alHPOq6tr1yG0THvhXwWEgJ5A68yZ7ePxoX/YCqKAoukOp/DDpQFG4wwAv/VSq7EfS8r8CD1hSMx1DsEhMUiMgXMOFsV9CXKrZ5koQCkToZTLEE5z53RXL4gC3RiDsO/Dh5sAJwEs9ls+9g7CbLMHOdMWOhxOCYMWe0QzeY4Hdidgtrkux0xUKaAKwyklxjlOdfZ5iBagf8OKsE4BnFPAs9qnO/swZLWHlEAxGMw2B7qHzDEjfC+hMYb+YSuGwhAiP2C24XSXiwD+CoA3xjgBpOMB1cLZbnDO0T9sndAWstXhxIA59qNOTVY7LHbHhD8/bLXDanfgZEcwVz59E9MEAMQjAZ1HQ2Z09Ztgd0rjFqTEOAaGp0/Icf+wDQ5p/JrOYndg0GJDn8kS9H4Cp5MfiWkC1NTUNAA8YNTFiZNnPA3tG4cmGDBb/VKxxDY4+k2WoA6cYJqj303y4+5+8p8DeF9dXV11rBuB4ByfEmGjb/2PNLZhjTt9u9XuQLfEkKxWjpkYetBsg83hP+f3mcx4LQoXToSKTasuRnqS5tuRyhh6hixI0aggjuFadhm1NthHhdkfbWxDIAYwhv3hcPxEgQD8fSLaOMKGERxrbofZZoda6VoJOCUJ3UNmKGQi4uQyyETR5YfnHA6JwWxzBPUgykQRn3zTEDME+P5q/wx5DkmCcWAYaqUcSrnocuxwDsY57E4Gm8Pp1z6bQ8KRxtbAsz/x9yNR9wjs0IgfcM44+WwEOCUJX9edxkqf1O52p+Q1AkJBgkoJlVIOi80x5cKXy0SkJsYHmQw4hm12DIe4ODhY1wL7KI03ehohcu6MRP3Dvu9pMBjOAtjn2wAA+OhwXdjKKcyOjXTrs7PSwnaV516fjGcj3cc5/+LEiabWaUEAN1+3+jYCAJrPGNF0pjssJVTOzokJAoSrHqe7+lA76oAH97YBtkaq/hHZpOectgHsCSJK4OCgUWPknS+OY8uNqyddxpKK2Xh93yH/50uWYuXKVWFv0+eff4bPPvssYD3CgXe+OOZrS438tphMlulFAIPBYNLry14B6C7OGDDq7p6DdS041dk7oRu9RiNPm4KSvAw0tHX5lF2N3/72IWRlhe+i7a6uLrzwwnN+zwsyU8MyFbUZ+3HAcMqbAG6vKed8azjvCo7SFAAIAnuccy5xzv3W/K/tPRSWMq5b5n8p5NDQEH7+87tgMg2FpQyTaQj33nsP+vv9ZbBhxfywlLFt32Eve4lzlwbgnHOi0EO8Y4oAx483NAN43dUg5uMUasfBusnbNIvKC6AryA7kkMItt9yMkyebJ/X9ra2tuO22W3H8uL+Huzg3A5fq5ky6Dd80t+Nwg3eSJ8Y9o//N6uqGmkgSIKLXVGu1Sd8Awl0ABCLyChGrb+/CqvmlId0QFtTUBFA2KxMfH6n322jq7e3Fjh3bMTQ0hMLCOUhISAj5ezs7O/Hii8/j179+EF1d/o5NhUyGf9y8Lug176HCanfi0W0feR1A4ZyDuba4GSDdZDT2GiMpo4gH7en15U8R0d1EBNHnHr+VC0rx06uXTbqMg3UteGzb7qCREkSE+fMXYNGixSgpKUZeXj7UajXUajXMZgvMZjPa29vQ0FCPQ4cO4ciRw2O6cn9x4xos009+9L+86wB2H6r1eiZJkpsEeMlgqPlJpOUTcQLodLpUIlZPRGmCILg8YqNwz/WrsDQMlnTVsQY8986nk9pyPmdnEeGn312BNQsnn572UH0rHt/uncuRMTYy+vstFntZc3NzV6TlI0a6AKPRaNFq07qIaAPnHL5TwbHmdlxcMsvvXN94UZCZhpK8DBxrag+4fzBZJKjjcO+Na7CssmjS33W2dwiPvr7bK9XOiOp34+f19Q2fRsOPIUajEKOx56hWq72ECCWcc5AgeFSPU2I4fvIMLtXPmXSO3cyURKxaWIbBYStOd/WGJXhOIMLl80vwyx+sC0tm8mGLHQ+9tgt9Q2Yvp4/k2Rfg+6qra38RLUeWGK2CtNqMvQC/jYji4UOCYasNNac7sVxfNOlTOUq5DIvLC7BibjEEInQPmmCdQJBGikaNVfNLcPf1q7F6YVlYEkDbHBIe2bYbLZ29XsJn3wq/z2p1ruvt7Y1aFG1UT264LzT4gIiEQEZhRUE2frlpLZTy8PGSA2hqN6KxvQstnb040zOAYasNZqsdFpsDKqUcKqUC6jgFctOSMCszFcW5GSjJ1Yb1YIvNIeHR1z9CTUtHQKPPvVz+XnV13bvRlEnUj+7odOUPCgI9BLjODIg+RmFZfibu33SFZ9v4fIDZ5sDj2/f6C5+xUR4/9m/V1XX/Gu26idEu0Gjs3p+RoZ0DYD5c3i6vlUHP4DCONrVhQVE+1HHTnwR9Q2b8/q+70ehzGznzEj7fXl1dd9dU1E+cikLT0zPeI2JLASoasYBH2wSDw1Z8bjiJklytV6TNdENjezd+99ouv+QTI8s9V9tRxbmwwWg0ShcMAYxGoySKih0qlXIZERWO9MRoEtgcTlSdaIJcJgv7fBxpcO666/CZd6pgttrHED7/ymKxX11fX2+eqrqKU1WwyWRyyGTy/z8WCcBdwaSGlrMon5UVtSwjk0FXvwlPvvEx9h6p897gcVv7o7Z591ss9vXNzc0DU1lfcSoLN5lMjqSk5L+KolBJROWAaxvU11nUMziMPUfqwbjrriAxBhM4jFzk8PSbn6DT5yykr/AB9l5v7+D3WltbpzytSqzoVbGysvxhgO73OGAEMWCyhpQENW5aeRFWVBaNGXEbLUiMY/+JJuyoOoruQVPA6YAxr5H/dHV17b0AYuLMfExNrJWVFbdwzp8jIjUAEAkQRCFgJVMT43HNkkqsnF8cljN544XV7sSnxxvxwVcGvxHvme859zh5OOdWgO6urq55KZb6POYsq4qKCr0o8lcBct0KTQRREIIagUqFDEt1c7BybhFKInxrF+dAY7sRVccb8YWhOWhUskvlM08cBOe8hnNps8HQcDTW+jsmTevi4mKlUin+BqD7iUgccRoJgjBmhZM1aiwsycO8wlxUzMpCgnryRqPJbEdN61kca27H4YZW9J/jWlifUc8A/keTyfqrlpaWmDzfFtNrK52uZAGR+BwRLfnWNhC8VwpjIDM1EQUZqcjTpiAzWQNtsgYaVRw0aiVko5xPTsYwbLFhyGyFsd+Ern4T2rr70dLZi7O9oRnpjHNwd64Ctx446HTiztra2kOx3MfTYXFNen35DwD6HREKPA8Fwa3uCVPlInDH7Y3exgXAWwH69YkTNVsRgaNcFyIB3NpApxAE6XbO6QGP32B0Q4gAIk/2jpG/wyZstxHAR/342ActROxhxsQ/GwwG+3Tp1+njXvsWQmVlxXWc87sBrKZzuAgnQgwvYY/6O7AWYJ9wjmcMhro3ATinW2dORwJ4UFpaWiiXCzcD2EREleNqeADehHqkm3NeA/DtnDtfMRiaGqdzH05rAnhPEUXFgPwqIqwFsIyItGGc63sA7CfieyRJ+MCVB+H8wHlDAF/o9cVFRPJ5jPG5RHwOgNkAZQNIA5DqO3W4hdwDoJOITnHOmgE6xhgdP58E7ov/BSreFYM3F6U5AAAAAElFTkSuQmCC" alt="" width="64" height="64" style="width:94%;height:94%"></span><span class="rel-body"><b>Ubersuggest</b><span class="rel-sum">처음 배우는 SEO에 딱 — 키워드·경쟁사 분석 한 화면</span><span class="rel-off">7일 무료 · 7일 무료 체험</span></span></a>
       </div>
       <p class="all-link"><a href="../index.html">꿀툴저장소에서 AI 툴 34개 전체 보기 →</a></p>
     </section>
+
+    <section class="related-guides" aria-labelledby="rgTitle">
+      <h2 class="sec-h" id="rgTitle">관련 비교 가이드</h2>
+      <div class="guide-links">
+        <a class="guide-link" href="../guides/ai-writing-seo-tools.html"><span class="gl-ico" aria-hidden="true">✍️</span><span class="gl-body"><b>블로그·글쓰기·SEO AI 비교</b><span>Writesonic·Semrush·Jasper·Copy.ai·Perplexity</span></span><span class="gl-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
 
     <a class="kb" href="https://jinsil012345-cmd.github.io/kkulitem/" target="_blank" rel="noopener noreferrer">
       <span class="kb-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4.8" y="5.6" width="14.4" height="2.8" rx="1.3" fill="#0B0E17"/><path d="M6 9.4h12l-1.15 9.2a2.2 2.2 0 0 1-2.2 1.9h-5.3a2.2 2.2 0 0 1-2.2-1.9L6 9.4Z" fill="#0B0E17"/><path d="M10.3 11.8 9.6 17.2 M13.1 11.8 12.4 17.2 M8.9 13.6h6.4 M8.7 15.9h6.4" stroke="#FFD43B" stroke-width="1.25" stroke-linecap="round"/></svg></span>
