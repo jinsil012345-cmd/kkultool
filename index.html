@@ -25,6 +25,10 @@
 <meta name="description" content="AI 툴 35개(OpusClip·ChatGPT·Claude·Gemini·Midjourney·Canva·Cursor·ElevenLabs·Typecast 등)의 공식 요금 페이지에서 직접 확인한 무료 플랜·무료 체험·연간 결제 할인을 한국어로 정리한 꿀툴저장소입니다. 대화·코딩·이미지·영상·음악·글쓰기·SEO 툴을 상황별 필터·검색·북마크로 비교하고 결제 전 실제 금액을 확인하세요.">
 <meta name="keywords" content="꿀툴저장소, AI 툴 공식 요금, AI 툴 무료 플랜, AI 툴 할인, ChatGPT 무료, Claude 무료, Gemini 무료, Perplexity 요금, Grok 요금, Cursor 요금, GitHub Copilot 무료, Notion AI 요금, Gamma 요금, Zapier 무료, Midjourney 요금, Canva Pro 요금, Ideogram 요금, Leonardo AI 무료, Runway 요금, Kling AI 요금, Luma Dream Machine 요금, CapCut Pro 요금, Suno 요금, Udio 요금, ElevenLabs 요금, 타입캐스트(Typecast) 요금, OpusClip 요금, Systeme.io 평생 무료, Writesonic 무료 체험, AI 쇼츠 툴, AI 이미지 툴, AI 음악 툴, AI 글쓰기 툴, AI SEO 툴">
 <link rel="canonical" href="https://jinsil012345-cmd.github.io/kkultool/">
+<link rel="alternate" hreflang="ko" href="https://jinsil012345-cmd.github.io/kkultool/">
+<link rel="alternate" hreflang="en" href="https://jinsil012345-cmd.github.io/kkultool/en/">
+<link rel="alternate" hreflang="ja" href="https://jinsil012345-cmd.github.io/kkultool/ja/">
+<link rel="alternate" hreflang="x-default" href="https://jinsil012345-cmd.github.io/kkultool/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="꿀툴저장소">
 <meta property="og:locale" content="ko_KR">
@@ -3042,6 +3046,7 @@ main,section,header,footer,.container{max-width:100%;}
 <script>
 (function(){
   'use strict';
+  var TPL = document.documentElement.getAttribute('data-hub-lang') ? '../' : '';
 
   var TOOLS = JSON.parse(document.getElementById('TOOLS_DATA').textContent);
 
@@ -3100,7 +3105,8 @@ main,section,header,footer,.container{max-width:100%;}
   }
   function catLabel(t){ return CATS[t.cat].label; }
   function haystack(t){
-    return (t.name + ' ' + t.tagline + ' ' + (t.tags||[]).join(' ') + ' ' + catLabel(t) + ' ' + t.offerDetail)
+    var ex = (window.KK_TOOL_EXTRA && window.KK_TOOL_EXTRA[window.KK_LANG || 'ko'] && window.KK_TOOL_EXTRA[window.KK_LANG || 'ko'][t.id]) || '';
+    return (t.name + ' ' + t.tagline + ' ' + (t.tags||[]).join(' ') + ' ' + catLabel(t) + ' ' + t.offerDetail + ' ' + ex)
       .toLowerCase().replace(/\s+/g,'');
   }
   function verifiedLabel(t){
@@ -3206,7 +3212,7 @@ main,section,header,footer,.container{max-width:100%;}
       '<div class="card-top">' +
         brandTile(t) +
         '<div class="ttl">' +
-          '<div class="name-row"><h3><a class="name-link" href="tools/' + esc(t.id) + '.html">' + esc(t.name) + '</a></h3>' + (t.hot ? '<span class="hot">인기</span>' : '') + '</div>' +
+          '<div class="name-row"><h3><a class="name-link" href="' + TPL + 'tools/' + esc(t.id) + '.html">' + esc(t.name) + '</a></h3>' + (t.hot ? '<span class="hot">인기</span>' : '') + '</div>' +
           '<p class="cat"><svg><use href="#i-' + CATS[t.cat].icon + '"/></svg>' + esc(catLabel(t)) + ' · 공식 사이트</p>' +
         '</div>' +
         '<button class="bmk" type="button" data-bmk="' + esc(t.id) + '" aria-pressed="' + (isSaved ? 'true' : 'false') + '" aria-label="' + esc(t.name) + ' 북마크 ' + (isSaved ? '해제' : '저장') + '">' +
@@ -3225,7 +3231,7 @@ main,section,header,footer,.container{max-width:100%;}
           '<svg><use href="#i-' + copyIcon + '"/></svg><span>' + copyLabel + '</span>' +
         '</button>' +
       '</div>' +
-      '<a class="detail-link" href="tools/' + esc(t.id) + '.html">' + esc(t.name) + ' 요금·무료 플랜 자세히 보기<svg><use href="#i-arrow"/></svg></a>' +
+      '<a class="detail-link" href="' + TPL + 'tools/' + esc(t.id) + '.html">' + esc(t.name) + ' 요금·무료 플랜 자세히 보기<svg><use href="#i-arrow"/></svg></a>' +
       '<div class="card-foot">' +
         '<a class="cta" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' +
           '<span>' + ctaLabel + '</span><svg><use href="#i-arrow"/></svg>' +
@@ -3301,7 +3307,7 @@ main,section,header,footer,.container{max-width:100%;}
     } else {
       logoTiles.innerHTML = list.map(function(t){
         var free = !!t.freeStart;
-        return '<a class="ltile" href="tools/' + esc(t.id) + '.html" data-ltile="' + esc(t.id) + '">' +
+        return '<a class="ltile" href="' + TPL + 'tools/' + esc(t.id) + '.html" data-ltile="' + esc(t.id) + '">' +
           brandFace(t) +
           '<b class="lt-name">' + esc(t.name) + '</b>' +
           '<span class="lt-badge ' + (free ? 'free' : 'paid') + '">' + esc(t.offerBadge) + '</span>' +
@@ -3580,5 +3586,6 @@ main,section,header,footer,.container{max-width:100%;}
   }
 })();
 </script>
+<script src="i18n.js" defer></script>
 </body>
 </html>
