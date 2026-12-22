@@ -262,6 +262,25 @@ main{padding-top:18px;}
   .kb-title{font-size:13.5px;}
   .kb-cta{width:100%;height:42px;font-size:13px;}
 }
+
+/* ---------- 전 페이지 공통 상단 메뉴 (홈과 동일) ---------- */
+.nav{height:auto;min-height:56px;padding:9px 0;gap:4px 8px;}
+.nav-links{order:3;display:flex;flex:1 0 100%;min-width:0;max-width:100%;align-items:center;gap:14px;margin:0;padding:2px 2px 0;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.72);letter-spacing:-.015em;white-space:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;}
+.nav-links::-webkit-scrollbar{display:none;}
+.nav-links a{flex:0 0 auto;transition:color .15s ease;}
+.nav-links a.active{color:#fff;}
+.nav-links a:hover{color:#fff;}
+.nav-right{display:flex;align-items:center;justify-content:flex-end;flex:none;}
+@media (min-width:900px){
+  .nav{height:72px;min-height:72px;padding:0;}
+  .nav-links{order:0;flex:0 1 auto;margin:0;padding:0;gap:26px;font-size:14px;overflow:visible;}
+  .nav-right{width:366px;}
+}
+@media (min-width:900px) and (max-width:1040px){
+  .nav-links{gap:18px;font-size:13.5px;}
+  .nav-right{width:336px;}
+}
+
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}*{transition:none !important;}}
 
 
@@ -337,7 +356,7 @@ main,section,header,footer,.container{max-width:100%;}
       "description": "이미지·디자인 AI 툴 4개(Canva·Midjourney·Leonardo.ai·Ideogram)의 공식 요금 페이지에서 직접 확인한 무료 플랜·무료 토큰·연간 결제 할인을 한눈에 비교합니다.",
       "url": "https://jinsil012345-cmd.github.io/kkultool/categories/image-design.html",
       "inLanguage": "ko-KR",
-      "dateModified": "2026-12-21",
+      "dateModified": "2026-12-22",
       "isPartOf": {
         "@type": "WebSite",
         "name": "꿀툴저장소",
@@ -503,23 +522,34 @@ main,section,header,footer,.container{max-width:100%;}
   <div class="container">
     <nav class="nav" aria-label="상단">
       <a class="logo" href="../index.html" aria-label="꿀툴저장소 홈">
-        <span class="logo-emblem" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#0E1320" stroke="#C8FF00" stroke-width="2.6"/><g transform="translate(4.45 4.45) scale(1.35) rotate(-45 13 13)"><path d="M20.59 13.41 12 22l-8-8V4h10l6.59 6.59a2 2 0 0 1 0 2.82Z" fill="#C8FF00"/><circle cx="7.6" cy="7.6" r="1.7" fill="#0E1320"/></g></svg></span>
+        <span class="logo-emblem" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#0E1320" stroke="#C8FF00" stroke-width="2.6"/><g transform="translate(22 22) scale(0.5263) translate(-70 -62)"><path d="M53 45H72L88.5 61 71.5 79.5 53 61Z" fill="#C8FF00" stroke="#C8FF00" stroke-width="2.2" stroke-linejoin="round"/><circle cx="59.5" cy="51.5" r="5" fill="#0E1320"/></g></svg></span>
         <span class="logo-text"><span class="logo-name"><span class="logo-honey">꿀</span>툴저장소</span><span class="logo-sub">AI TOOL ARCHIVE</span></span>
       </a>
-      <a class="nav-back" href="../index.html"><span class="nb-full">← 전체 AI 툴 34개</span><span class="nb-short">← 전체 툴</span></a>
+      <div class="nav-links" aria-label="주요 메뉴">
+        <a href="../all.html">전체 툴</a>
+        <a href="../categories/video-shorts.html">영상/쇼츠 AI</a>
+        <a href="../categories/writing.html">글쓰기/마케팅</a>
+        <a href="../categories/seo.html">SEO/리서치</a>
+        <a href="../guide.html">이용 방법</a>
+        <a href="../compare/index.html">비교 가이드</a>
+      </div>
+      <div class="nav-right">
+        <a class="nav-back" href="../index.html"><span class="nb-full">← 전체 AI 툴 35개</span><span class="nb-short">← 전체 툴</span></a>
+      </div>
     </nav>
     <div class="hero-inner">
       <span class="eyebrow"><span class="dot"></span>기능별 모음 · 🎨 이미지·디자인 · 4개 툴 · 2026.12.21 업데이트</span>
       <h1><em>🎨 이미지·디자인</em><br>AI 툴 4개 요금·무료 혜택 한눈에 비교</h1>
       <p class="hero-sub">템플릿 디자인 Canva부터 고품질 이미지 생성 Midjourney·Leonardo.ai, 글자가 정확하게 들어가는 Ideogram까지 이미지·디자인 AI 4종의 무료 플랜과 요금을 비교했어요.</p>
       <nav class="cat-chips" aria-label="다른 기능별 페이지 빠른 이동">
-        <a class="qchip qchip--all" href="../index.html">전체 34개</a>
-        <a class="qchip" href="chat-search.html">💬 대화·검색</a>
-        <a class="qchip" href="video-shorts.html">🎬 영상·쇼츠 AI</a>
-        <a class="qchip" href="coding-productivity.html">💻 코딩·생산성</a>
+        <a class="qchip qchip--all" href="../all.html">전체 35개</a>
+        <a class="qchip" href="../categories/chat-search.html">💬 대화·검색</a>
+        <a class="qchip" href="../categories/video-shorts.html">🎬 영상·쇼츠 AI</a>
+        <a class="qchip" href="../categories/coding-productivity.html">💻 코딩·생산성</a>
         <span class="qchip is-on" aria-current="page">🎨 이미지·디자인</span>
-        <a class="qchip" href="music-voice.html">🎵 음악·음성 AI</a>
-        <a class="qchip" href="writing-seo.html">✍️ 글쓰기·SEO</a>
+        <a class="qchip" href="../categories/music-voice.html">🎵 음악·음성 AI</a>
+        <a class="qchip" href="../categories/writing.html">✍️ 글쓰기·마케팅</a>
+        <a class="qchip" href="../categories/seo.html">📈 SEO/리서치</a>
       </nav>
       <p class="hero-trust">가짜 코드·재판매 링크 없이, 각 툴 공식 사이트로만 연결합니다.</p>
     </div>
@@ -575,7 +605,7 @@ main,section,header,footer,.container{max-width:100%;}
         <a class="rg-card" href="../guides/free-ai-image-video-tools.html"><span class="rg-ico" aria-hidden="true">🎨</span><span class="rg-body"><b>무료로 시작하는 이미지·디자인·음악 AI</b><span>Midjourney·Canva·Leonardo.ai·Suno·ElevenLabs</span></span><span class="rg-arrow" aria-hidden="true">→</span></a>
         <a class="rg-card" href="../guides/solo-creator-ai-stack.html"><span class="rg-ico" aria-hidden="true">🚀</span><span class="rg-body"><b>1인 크리에이터·부업용 AI 조합</b><span>OpusClip + Systeme.io + ChatGPT 스택</span></span><span class="rg-arrow" aria-hidden="true">→</span></a>
       </div>
-      <p class="all-link"><a href="../index.html">꿀툴저장소 메인에서 AI 툴 34개 전체 보기 →</a></p>
+      <p class="all-link"><a href="../index.html">꿀툴저장소 메인에서 AI 툴 35개 전체 보기 →</a></p>
     </section>
 
     <a class="kb" href="https://jinsil012345-cmd.github.io/kkulitem/" target="_blank" rel="noopener noreferrer">

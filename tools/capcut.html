@@ -203,6 +203,25 @@ main{padding-top:18px;}
   .kb-title{font-size:13.5px;}
   .kb-cta{width:100%;height:42px;font-size:13px;}
 }
+
+/* ---------- 전 페이지 공통 상단 메뉴 (홈과 동일) ---------- */
+.nav{height:auto;min-height:56px;padding:9px 0;gap:4px 8px;}
+.nav-links{order:3;display:flex;flex:1 0 100%;min-width:0;max-width:100%;align-items:center;gap:14px;margin:0;padding:2px 2px 0;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.72);letter-spacing:-.015em;white-space:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;}
+.nav-links::-webkit-scrollbar{display:none;}
+.nav-links a{flex:0 0 auto;transition:color .15s ease;}
+.nav-links a.active{color:#fff;}
+.nav-links a:hover{color:#fff;}
+.nav-right{display:flex;align-items:center;justify-content:flex-end;flex:none;}
+@media (min-width:900px){
+  .nav{height:72px;min-height:72px;padding:0;}
+  .nav-links{order:0;flex:0 1 auto;margin:0;padding:0;gap:26px;font-size:14px;overflow:visible;}
+  .nav-right{width:366px;}
+}
+@media (min-width:900px) and (max-width:1040px){
+  .nav-links{gap:18px;font-size:13.5px;}
+  .nav-right{width:336px;}
+}
+
 @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
 
 /* ============================================================
@@ -350,10 +369,20 @@ main,section,header,footer,.container{max-width:100%;}
   <div class="container">
     <nav class="nav" aria-label="상단">
       <a class="logo" href="../index.html" aria-label="꿀툴저장소 홈">
-        <span class="logo-emblem" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#0E1320" stroke="#C8FF00" stroke-width="2.6"/><g transform="translate(4.45 4.45) scale(1.35) rotate(-45 13 13)"><path d="M20.59 13.41 12 22l-8-8V4h10l6.59 6.59a2 2 0 0 1 0 2.82Z" fill="#C8FF00"/><circle cx="7.6" cy="7.6" r="1.7" fill="#0E1320"/></g></svg></span>
+        <span class="logo-emblem" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#0E1320" stroke="#C8FF00" stroke-width="2.6"/><g transform="translate(22 22) scale(0.5263) translate(-70 -62)"><path d="M53 45H72L88.5 61 71.5 79.5 53 61Z" fill="#C8FF00" stroke="#C8FF00" stroke-width="2.2" stroke-linejoin="round"/><circle cx="59.5" cy="51.5" r="5" fill="#0E1320"/></g></svg></span>
         <span class="logo-text"><span class="logo-name"><span class="logo-honey">꿀</span>툴저장소</span><span class="logo-sub">AI TOOL ARCHIVE</span></span>
       </a>
-      <a class="nav-back" href="../index.html"><span class="nb-full">← 전체 AI 툴 34개</span><span class="nb-short">← 전체 툴</span></a>
+      <div class="nav-links" aria-label="주요 메뉴">
+        <a href="../all.html">전체 툴</a>
+        <a class="active" href="../categories/video-shorts.html">영상/쇼츠 AI</a>
+        <a href="../categories/writing.html">글쓰기/마케팅</a>
+        <a href="../categories/seo.html">SEO/리서치</a>
+        <a href="../guide.html">이용 방법</a>
+        <a href="../compare/index.html">비교 가이드</a>
+      </div>
+      <div class="nav-right">
+        <a class="nav-back" href="../index.html"><span class="nb-full">← 전체 AI 툴 35개</span><span class="nb-short">← 전체 툴</span></a>
+      </div>
     </nav>
     <div class="hero-inner">
       <span class="eyebrow"><span class="dot"></span>영상/쇼츠 AI · 2026년 12월 19일 공식 요금 페이지 확인</span>
@@ -419,7 +448,7 @@ main,section,header,footer,.container{max-width:100%;}
 </clipPath>
 </defs></svg></span><span class="rel-body"><b>Descript</b><span class="rel-sum">문서 편집하듯 영상 자르고 목소리까지 복제하는 툴</span><span class="rel-off">무료 플랜 · 월 60분 무료</span></span></a><a class="rel-card" href="runway.html"><span class="brand-badge rel-tile" style="--tile:#000000;--tilefg:#fff;"><svg class="b-art" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true" style="width:64%;height:64%"><path d="M17.86 22.992c-2.669.245-4.887-2.876-6.597-4.454C10.398 24.759 1 24.177 1 17.86V6.15c0-.921.244-1.861.733-2.65C2.635 1.977 4.383.98 6.15 1h11.71c6.316 0 6.918 9.398.677 10.243l2.97 2.951c3.252 3.064.808 8.929-3.646 8.797zm-1.428-3.721c1.842 1.898 4.774-1.034 2.876-2.876l-5.132-5.132H11.3v2.876l4.436 4.436.696.696zM4.12 17.842c-.037 2.632 4.117 2.632 4.06 0V6.132c.038-1.316-1.353-2.35-2.612-1.955-.057.019-.113.037-.15.056-.79.301-1.335 1.09-1.317 1.936v11.673h.02zm13.74-9.68c2.632.037 2.632-4.098 0-4.06h-6.973c.526 1.109.395 2.857.413 4.06h6.56z"></path></svg></span><span class="rel-body"><b>Runway</b><span class="rel-sum">텍스트·이미지로 영상을 만드는 AI 영상 스튜디오 — Gen-4.5</span><span class="rel-off">무료 플랜 · 125크레딧 1회 무료</span></span></a>
       </div>
-      <p class="all-link"><a href="../index.html">꿀툴저장소에서 AI 툴 34개 전체 보기 →</a></p>
+      <p class="all-link"><a href="../index.html">꿀툴저장소에서 AI 툴 35개 전체 보기 →</a></p>
     </section>
 
     <section class="related-guides" aria-labelledby="rgTitle">

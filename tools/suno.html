@@ -203,6 +203,25 @@ main{padding-top:18px;}
   .kb-title{font-size:13.5px;}
   .kb-cta{width:100%;height:42px;font-size:13px;}
 }
+
+/* ---------- 전 페이지 공통 상단 메뉴 (홈과 동일) ---------- */
+.nav{height:auto;min-height:56px;padding:9px 0;gap:4px 8px;}
+.nav-links{order:3;display:flex;flex:1 0 100%;min-width:0;max-width:100%;align-items:center;gap:14px;margin:0;padding:2px 2px 0;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.72);letter-spacing:-.015em;white-space:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;}
+.nav-links::-webkit-scrollbar{display:none;}
+.nav-links a{flex:0 0 auto;transition:color .15s ease;}
+.nav-links a.active{color:#fff;}
+.nav-links a:hover{color:#fff;}
+.nav-right{display:flex;align-items:center;justify-content:flex-end;flex:none;}
+@media (min-width:900px){
+  .nav{height:72px;min-height:72px;padding:0;}
+  .nav-links{order:0;flex:0 1 auto;margin:0;padding:0;gap:26px;font-size:14px;overflow:visible;}
+  .nav-right{width:366px;}
+}
+@media (min-width:900px) and (max-width:1040px){
+  .nav-links{gap:18px;font-size:13.5px;}
+  .nav-right{width:336px;}
+}
+
 @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
 
 /* ============================================================
@@ -350,10 +369,20 @@ main,section,header,footer,.container{max-width:100%;}
   <div class="container">
     <nav class="nav" aria-label="상단">
       <a class="logo" href="../index.html" aria-label="꿀툴저장소 홈">
-        <span class="logo-emblem" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#0E1320" stroke="#C8FF00" stroke-width="2.6"/><g transform="translate(4.45 4.45) scale(1.35) rotate(-45 13 13)"><path d="M20.59 13.41 12 22l-8-8V4h10l6.59 6.59a2 2 0 0 1 0 2.82Z" fill="#C8FF00"/><circle cx="7.6" cy="7.6" r="1.7" fill="#0E1320"/></g></svg></span>
+        <span class="logo-emblem" aria-hidden="true"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#0E1320" stroke="#C8FF00" stroke-width="2.6"/><g transform="translate(22 22) scale(0.5263) translate(-70 -62)"><path d="M53 45H72L88.5 61 71.5 79.5 53 61Z" fill="#C8FF00" stroke="#C8FF00" stroke-width="2.2" stroke-linejoin="round"/><circle cx="59.5" cy="51.5" r="5" fill="#0E1320"/></g></svg></span>
         <span class="logo-text"><span class="logo-name"><span class="logo-honey">꿀</span>툴저장소</span><span class="logo-sub">AI TOOL ARCHIVE</span></span>
       </a>
-      <a class="nav-back" href="../index.html"><span class="nb-full">← 전체 AI 툴 34개</span><span class="nb-short">← 전체 툴</span></a>
+      <div class="nav-links" aria-label="주요 메뉴">
+        <a href="../all.html">전체 툴</a>
+        <a href="../categories/video-shorts.html">영상/쇼츠 AI</a>
+        <a href="../categories/writing.html">글쓰기/마케팅</a>
+        <a href="../categories/seo.html">SEO/리서치</a>
+        <a href="../guide.html">이용 방법</a>
+        <a href="../compare/index.html">비교 가이드</a>
+      </div>
+      <div class="nav-right">
+        <a class="nav-back" href="../index.html"><span class="nb-full">← 전체 AI 툴 35개</span><span class="nb-short">← 전체 툴</span></a>
+      </div>
     </nav>
     <div class="hero-inner">
       <span class="eyebrow"><span class="dot"></span>음악·음성 AI · 2026년 12월 19일 공식 요금 페이지 확인</span>
@@ -412,7 +441,7 @@ main,section,header,footer,.container{max-width:100%;}
       <div class="rel-grid">
         <a class="rel-card" href="udio.html"><span class="brand-badge rel-tile" style="--tile:#FFF0F5;--tilefg:#0B0E17;"><svg class="b-art" viewBox="0 0 24 24" aria-hidden="true" style="width:66%;height:66%"><path d="M15.763 1.02c.212-.021.44.002.654.004l1.21.001c1.68.001 3.373.043 5.052-.025l-.001 8.93v2.652c0 .744.013 1.486-.065 2.227a9.643 9.643 0 01-.585 2.453 8.895 8.895 0 01-3.215 4.14c-.289.201-.602.422-.925.564a10.01 10.01 0 01-2.582.976c-.361.083-.728.131-1.088.216-.381-.311-.725-.694-1.072-1.043l-1.893-1.893c-.722-.716-1.455-1.417-2.171-2.14-.303-.304-.639-.604-.907-.938.106.694.047 1.75.047 2.486.007 1.457.003 2.913-.013 4.37a.906.906 0 01-.046-.035c-.236-.185-.447-.428-.66-.642-.41-.415-.823-.827-1.239-1.237l-2.991-2.979c-.54-.54-1.098-1.07-1.624-1.623-.07-.074-.215-.21-.228-.311a.348.348 0 01.129.001l-.005-.012c.869-.05 1.76-.013 2.63-.013 1.332 0 2.665-.018 3.996.001a597.835 597.835 0 01-6.839-6.807c-.047-.357-.02-.74-.02-1.101l.001-1.915L1.3 1.178c0-.04.01-.075.028-.112.059-.04.104-.038.175-.042.52-.03 1.06 0 1.582.001 1.512 0 3.036.042 4.546-.006.197-.014.397-.011.594-.015l-.003 10.581c.009 1.859.003 3.717-.018 5.575.426-.044.89-.01 1.32-.01h2.772c.964-.007 1.857-.19 2.558-.904.538-.548.764-1.256.88-2 .08-.51.042-1.08.041-1.597l-.002-2.645c-.001-2.994.026-5.99-.01-8.984z" fill="#E30A5D"></path></svg></span><span class="rel-body"><b>Udio</b><span class="rel-sum">좋아하는 스타일과 가사로 노래를 만드는 AI 음악 스튜디오</span><span class="rel-off">무료 플랜 · 매일 10크레딧 무료</span></span></a>
       </div>
-      <p class="all-link"><a href="../index.html">꿀툴저장소에서 AI 툴 34개 전체 보기 →</a></p>
+      <p class="all-link"><a href="../index.html">꿀툴저장소에서 AI 툴 35개 전체 보기 →</a></p>
     </section>
 
     <section class="related-guides" aria-labelledby="rgTitle">
