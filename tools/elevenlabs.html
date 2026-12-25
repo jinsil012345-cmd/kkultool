@@ -285,6 +285,45 @@ main,section,header,footer,.container{max-width:100%;}
 /* 비교 표는 가로 스크롤 컨테이너 안에서만 */
 .table-wrap{max-width:100%;}
 
+
+/* ---------- 2026-12-25 첫 화면 고정 CTA (전 툴 상세) + Suno 쇼츠·FAQ 보강 ---------- */
+.hero-cta{margin-top:18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:10px 20px;border-radius:14px;background:var(--lime);color:var(--ink);font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.28;text-align:center;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 16px 34px -16px rgba(212,255,63,.6),inset 0 -2px 0 rgba(11,14,23,.1);transition:transform .15s ease,background .15s ease;}
+.hero-cta .hc-arrow{flex:none;line-height:1;}
+.hero-cta:hover{background:#E4FF6E;transform:translateY(-1px);}
+.hero-cta:active{transform:translateY(0);}
+.hero-cta:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+.hero-cta-note{margin-top:8px;font-size:11.5px;line-height:1.5;color:#8F98A8;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;}
+@media (min-width:640px){.hero-cta{width:auto;min-width:320px;min-height:54px;padding:10px 28px;font-size:15.5px;}}
+.shorts-sec{margin-top:2px;}
+.short-grid{margin-top:10px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;}
+.short-card{display:flex;flex-direction:column;gap:12px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow-card);}
+.short-video{position:relative;width:100%;max-width:236px;margin:0 auto;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;}
+.short-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;}
+.short-body{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;}
+.short-tag{align-self:flex-start;display:inline-block;background:var(--ink);color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.01em;padding:3px 9px;border-radius:999px;line-height:1.4;}
+.short-title{font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:var(--text);word-break:keep-all;overflow-wrap:anywhere;}
+.short-desc{font-size:12.5px;line-height:1.62;color:var(--text-2);letter-spacing:-.012em;word-break:keep-all;overflow-wrap:anywhere;}
+.short-more{display:inline-flex;align-items:center;gap:4px;margin-top:2px;font-size:12.5px;font-weight:700;color:var(--green);}
+.short-more:hover{text-decoration:underline;}
+.short-ep07{display:flex;align-items:center;gap:10px;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow-card);transition:transform .15s ease,box-shadow .15s ease;}
+.short-ep07:hover{transform:translateY(-2px);}
+.short-ep07-badge{flex:none;display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 10px;border-radius:10px;background:var(--ink);color:var(--lime);font-size:11.5px;font-weight:800;letter-spacing:.02em;}
+.short-ep07-body{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.short-ep07-body b{font-size:13.5px;font-weight:700;letter-spacing:-.02em;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;}
+.short-ep07-body span{font-size:11.5px;line-height:1.5;color:var(--text-2);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;}
+.short-ep07-arrow{margin-left:auto;flex:none;color:var(--muted);font-size:15px;}
+.short-note{margin-top:8px;font-size:11.5px;line-height:1.6;color:var(--muted);letter-spacing:-.012em;word-break:keep-all;overflow-wrap:anywhere;}
+.faq-links{margin-top:2px;font-size:12px;line-height:1.65;color:var(--muted);letter-spacing:-.012em;word-break:keep-all;overflow-wrap:anywhere;}
+.faq-links a{color:var(--blue);font-weight:700;}
+.faq-links a:hover{text-decoration:underline;}
+@media (min-width:640px){
+  .short-card{flex-direction:row;align-items:flex-start;gap:18px;padding:14px;}
+  .short-video{width:236px;flex:none;margin:0;}
+  .short-body{padding-top:4px;gap:6px;}
+  .short-title{font-size:16px;}
+  .short-desc{font-size:13px;}
+}
+
 </style>
 <script type="application/ld+json">
 {
@@ -397,6 +436,8 @@ main,section,header,footer,.container{max-width:100%;}
       <h1><em>ElevenLabs</em> 요금·무료 플랜<br>한국어 정리</h1>
       <p class="hero-sub">한국어까지 자연스러운 AI 음성·더빙 — 나레이션 필수템</p>
       <p class="hero-trust">가짜 코드·재판매 링크 없이, ElevenLabs 공식 사이트로만 연결합니다.</p>
+      <!--kk-hero-cta-->
+      <a class="hero-cta" href="https://elevenlabs.io/" target="_blank" rel="noopener noreferrer" data-cta="hero"><span>공식 요금·무료 플랜 확인</span> <span class="hc-arrow" aria-hidden="true">→</span></a>
     </div>
   </div>
 </header>
